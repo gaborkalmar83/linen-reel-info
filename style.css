@@ -1,0 +1,25 @@
+@font-face { font-family: Newsreader; src: url(newsreader.ttf); font-display: swap; }
+@font-face { font-family: Newsreader; font-weight: 600; src: url(newsreader-semibold.ttf); font-display: swap; }
+@font-face { font-family: "Courier Prime"; font-weight: 700; src: url(courier-prime-bold.ttf); font-display: swap; }
+:root { --linen: #d9cdb8; --paper: #f7f2e8; --tape: #3a2a22; --slate: #38505c; --soft: #6b5646; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tape); background: var(--linen) url(linen.jpg) 0 0 / 700px; font: 21px/1.5 Newsreader, Georgia, serif; }
+main, header, footer { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 28px; }
+.name { display: inline-block; background: var(--paper); padding: 8px 16px; font: 700 18px "Courier Prime", monospace; color: var(--tape); text-decoration: none; box-shadow: 1px 2px 0 rgba(0,0,0,.28); }
+h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.08; font-weight: 400; margin: 0 0 20px; letter-spacing: -.01em; }
+h2 { font-size: 32px; font-weight: 400; line-height: 1.2; margin: 0 0 12px; }
+p { margin: 0 0 16px; max-width: 36em; }
+a { color: var(--slate); }
+.top { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding: 56px 0 72px; }
+.top img { width: min(100%, 360px); justify-self: center; display: block; border: 10px solid var(--tape); border-radius: 30px; box-shadow: 6px 14px 26px rgba(30,18,10,.45); }
+.page { background: var(--paper); padding: 30px; margin: 0 0 44px; box-shadow: 2px 3px 0 rgba(0,0,0,.16), 1px 1px 0 rgba(0,0,0,.25); display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+.page img { width: 100%; display: block; }
+.page:nth-of-type(even) img { order: 2; }
+.shelf { background: #2a1a12; border-bottom: 26px solid #a27750; padding: 28px 24px 0; display: flex; gap: 5px; align-items: flex-end; justify-content: safe center; overflow-x: auto; margin: 0 0 56px; }
+.shelf span { writing-mode: vertical-rl; transform: rotate(180deg); background: var(--paper); border: solid var(--slate); border-width: 10px 7px; height: 216px; padding: 12px 14px; font: 700 17px "Courier Prime", monospace; white-space: nowrap; }
+.shelf span:nth-child(3n) { border-color: #6a5340; height: 228px; } .shelf span:nth-child(3n+1) { border-color: #8c7354; }
+.text { background: var(--paper); padding: 36px clamp(20px, 5vw, 60px) 44px; margin: 40px 0 60px; box-shadow: 2px 3px 0 rgba(0,0,0,.16); }
+.text h1 { font-size: 44px; } .text h2 { font-size: 26px; margin-top: 32px; }
+footer { padding-bottom: 48px; color: var(--soft); font-size: 18px; } footer a { margin-right: 20px; color: var(--tape); }
+@media (max-width: 760px) { .top, .page { grid-template-columns: 1fr; gap: 28px; } .top { padding: 36px 0 48px; } .page:nth-of-type(even) img { order: 0; } }
